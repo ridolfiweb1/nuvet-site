@@ -1,7 +1,6 @@
 // Tagueamento da landing via dataLayer (Google Tag Manager / GA4).
-// O container GTM só é carregado se VITE_GTM_ID (GTM-XXXXXXX) estiver
-// definido no ambiente (Vercel). Sem o ID, os eventos ficam no dataLayer
-// prontos para o container consumir assim que ele for instalado.
+// Container GTM da Nuvet (ID público). VITE_GTM_ID no ambiente (Vercel)
+// sobrescreve o padrão, se um dia o container mudar.
 type DataLayerEvent = Record<string, unknown> & { event: string };
 
 declare global {
@@ -17,7 +16,7 @@ export function pushEvent(event: string, params: Record<string, unknown> = {}) {
 }
 
 function loadGtmContainer() {
-  const gtmId = import.meta.env.VITE_GTM_ID as string | undefined;
+  const gtmId = (import.meta.env.VITE_GTM_ID as string | undefined) || 'GTM-567G2QWR';
   if (!gtmId || !/^GTM-[A-Z0-9]+$/i.test(gtmId)) return;
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event: 'gtm.js', 'gtm.start': Date.now() } as DataLayerEvent);
